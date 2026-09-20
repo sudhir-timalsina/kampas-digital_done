@@ -1,0 +1,76 @@
+---
+export interface Props {
+  name: string;
+  role: string;
+  photo?: string | null;
+  size?: 'lg' | 'md';
+}
+
+const { name, role, photo = null, size = 'md' } = Astro.props;
+---
+
+<article class:list={['team-card', { 'team-card--lg': size === 'lg' }]}>
+  <div class="team-card__photo">
+    {photo ? (
+      <img src={photo} alt={name} loading="lazy" width="200" height="200" />
+    ) : (
+      <svg viewBox="0 0 100 100" role="img" aria-label="Photo placeholder" class="team-card__placeholder">
+        <circle cx="50" cy="50" r="50" fill="var(--surface)" />
+        <circle cx="50" cy="40" r="18" fill="var(--border)" />
+        <path d="M18 88c4-20 18-30 32-30s28 10 32 30" fill="var(--border)" />
+      </svg>
+    )}
+  </div>
+  <h3 class="team-card__name">{name}</h3>
+  <p class="team-card__role">{role}</p>
+</article>
+
+<style>
+  .team-card {
+    text-align: center;
+  }
+
+  .team-card__photo {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 1.1rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .team-card--lg .team-card__photo {
+    width: 180px;
+    height: 180px;
+  }
+
+  .team-card__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .team-card__placeholder {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .team-card__name {
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .team-card--lg .team-card__name {
+    font-size: 1.3rem;
+  }
+
+  .team-card__role {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin: 0;
+  }
+</style>

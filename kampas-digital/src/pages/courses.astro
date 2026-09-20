@@ -1,0 +1,160 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import CourseCard from '../components/CourseCard.astro';
+import Portfolio from '../components/Portfolio.astro';
+import CTA from '../components/CTA.astro';
+import { courses } from '../data/courses.js';
+import { trainingGlimpses } from '../data/trainingGlimpses.js';
+
+const approach = [
+  {
+    title: 'Practical over theoretical',
+    desc: 'Sessions are built around real tasks and tools used in day-to-day work, not just concepts.',
+  },
+  {
+    title: 'Taught by practitioners',
+    desc: 'Training is led by people who work on these areas for clients, not just teach them.',
+  },
+  {
+    title: 'Small, focused groups',
+    desc: 'We keep groups manageable so there is room for questions and hands-on guidance.',
+  },
+];
+---
+
+<MainLayout
+  title="Courses & Training | KAMPAS DIGITAL"
+  description="Practical training in digital marketing, SEO, social media marketing, photography and videography, product shoot and graphics design from KAMPAS DIGITAL, Kathmandu."
+  path="/courses"
+>
+  <!-- COURSES HERO -->
+  <section class="courses-hero section-pad-sm">
+    <div class="container">
+      <span class="eyebrow">Courses & Training</span>
+      <h1>Learn. Create. Grow.</h1>
+      <p class="lede">
+        Alongside client work, KAMPAS DIGITAL provides practical technology,
+        digital marketing and creative training for individuals and teams
+        who want hands-on, applicable skills.
+      </p>
+    </div>
+  </section>
+
+  <!-- COURSE GRID -->
+  <section class="courses-grid section-pad">
+    <div class="container">
+      <div class="courses-grid__list">
+        {courses.map((course, i) => (
+          <div data-reveal style={`transition-delay:${i * 60}ms`}>
+            <CourseCard
+              title={course.title}
+              desc={course.desc}
+              learn={course.learn}
+              index={i}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARNING APPROACH -->
+  <section class="approach section-pad">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Our Learning Approach</span>
+        <h2>How the courses are structured</h2>
+      </div>
+      <div class="approach__grid">
+        {approach.map((point, i) => (
+          <div class="approach__item" data-reveal style={`transition-delay:${i * 70}ms`}>
+            <span class="approach__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{point.title}</h3>
+            <p>{point.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Portfolio
+    id="training-glimpses"
+    eyebrow="Training Glimpses"
+    heading="A look inside our sessions"
+    subtitle="Photos and names below are placeholders — see the README for how to add real ones from past training sessions."
+    items={trainingGlimpses}
+  />
+
+  <Portfolio />
+
+  <CTA
+    heading="Ready to enquire about a course?"
+    text="Send us a message on WhatsApp with the course you're interested in, and we'll get back to you."
+    primaryLabel="Enquire on WhatsApp"
+    secondaryLabel="View Services"
+    waMessage="Hello KAMPAS DIGITAL, I would like to enquire about your courses."
+  />
+</MainLayout>
+
+<style>
+  .courses-hero {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .courses-hero .lede {
+    margin-bottom: 0;
+  }
+
+  .courses-grid__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 700px) {
+    .courses-grid__list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .courses-grid__list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .approach {
+    background: var(--surface);
+  }
+
+  .approach .section-head {
+    max-width: 620px;
+  }
+
+  .approach__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  @media (min-width: 760px) {
+    .approach__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .approach__item {
+    border-top: 3px solid var(--accent);
+    padding-top: 1.2rem;
+  }
+
+  .approach__num {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 0.6rem;
+  }
+</style>

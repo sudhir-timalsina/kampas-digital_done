@@ -1,0 +1,506 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Portfolio from '../components/Portfolio.astro';
+import TeamSection from '../components/TeamSection.astro';
+import CTA from '../components/CTA.astro';
+import Icon from '../components/Icon.astro';
+import { homeCategories } from '../data/services.js';
+import { courses } from '../data/courses.js';
+import { waLink } from '../data/site.js';
+
+const capabilities = [
+  'Web Development', 'App Development', 'Cyber Security', 'Digital Marketing',
+  'Graphics Design', 'Photography', 'Videography', 'Production', 'Printing',
+];
+
+const whyPoints = [
+  {
+    title: 'One team, several disciplines',
+    desc: 'Technology and creative work handled by the same team, so your project doesn\u2019t get split across five different vendors.',
+  },
+  {
+    title: 'Solutions built around you',
+    desc: 'We start from your actual requirement rather than fitting your project into a fixed package.',
+  },
+  {
+    title: 'Direct communication',
+    desc: 'You talk to the people doing the work, from the first conversation through to delivery.',
+  },
+  {
+    title: 'Practical, not decorative',
+    desc: 'Our recommendations are based on what a project needs to function well, not what looks impressive on a proposal.',
+  },
+];
+---
+
+<MainLayout
+  title="KAMPAS DIGITAL | IT, Digital & Creative Production Company in Nepal"
+  description="KAMPAS DIGITAL is a full-service IT, digital marketing, creative design and production company based in Putalisadak, Kathmandu, Nepal."
+  path="/"
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__content" data-reveal>
+        <span class="eyebrow">Kathmandu, Nepal</span>
+        <h1>Technology. Creativity. Possibility.</h1>
+        <p class="lede">
+          IT solutions, digital growth, creative design and professional production
+          services for businesses, brands and ideas.
+        </p>
+        <div class="hero__actions">
+          <a href="/services" class="btn btn-primary">Explore Services</a>
+          <a
+            href={waLink('Hello KAMPAS DIGITAL, I would like to start a project.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+          >
+            Start a Project
+          </a>
+        </div>
+        <div class="hero__tags">
+          {capabilities.slice(0, 5).map((c) => <span class="hero__tag">{c}</span>)}
+        </div>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <svg class="hero__circuit" viewBox="0 0 420 460" fill="none">
+          <path d="M40 420 L40 300 L100 300 L100 220 L160 220 L160 140" stroke="var(--border-dark)" stroke-width="1.5" opacity="0.5"/>
+          <path d="M380 40 L380 140 L320 140 L320 240 L260 240 L260 340" stroke="var(--accent)" stroke-width="1.5" opacity="0.35"/>
+          <circle cx="160" cy="140" r="4" fill="var(--accent)"/>
+          <circle cx="260" cy="340" r="4" fill="var(--sky)"/>
+          <circle cx="40" cy="420" r="3" fill="var(--border-dark)"/>
+        </svg>
+        <div class="hero__panel">
+          <img
+            src="/images/logo/kampas-logo.jpeg"
+            alt="KAMPAS DIGITAL logo"
+            class="hero__logo"
+            width="320"
+            height="107"
+          />
+          <ul class="hero__panel-list">
+            <li><Icon name="web" class="hero__panel-icon" /> Web &amp; Software</li>
+            <li><Icon name="marketing" class="hero__panel-icon" /> Digital Marketing</li>
+            <li><Icon name="camera" class="hero__panel-icon" /> Creative &amp; Production</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about section-pad">
+    <div class="container grid-2">
+      <div data-reveal>
+        <span class="eyebrow">About Kampas Digital</span>
+        <h2>Digital Solutions. Creative Production. One Team.</h2>
+        <p class="lede">
+          We design websites, develop digital products, create visual content
+          and help businesses build a stronger presence online and offline.
+          KAMPAS DIGITAL brings technology and creative work together under
+          one roof, so a project doesn't need to move between separate
+          agencies for design, development, marketing and production.
+        </p>
+        <p>
+          Based in Putalisadak, Kathmandu, we work with businesses, schools,
+          organisations and individuals who need practical digital and
+          creative solutions rather than a one-size-fits-all package.
+        </p>
+      </div>
+      <div class="about__caps" data-reveal>
+        <p class="about__caps-label">What that looks like in practice</p>
+        <ul class="about__caps-grid">
+          {capabilities.map((c) => (
+            <li>{c}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO / SERVICES OVERVIEW -->
+  <section class="what-we-do section-pad" id="what-we-do">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">What We Do</span>
+        <h2>Six areas, one point of contact</h2>
+        <p class="lede">
+          From building software to producing a video shoot, here's where we
+          typically get involved.
+        </p>
+      </div>
+
+      <div class="what-we-do__grid">
+        {homeCategories.map((cat, i) => (
+          <div data-reveal style={`transition-delay:${i * 60}ms`}>
+            <ServiceCard
+              number={cat.number}
+              title={cat.title}
+              shortDesc={cat.shortDesc}
+              icon={cat.icon}
+              href={`/services#${cat.id}`}
+              variant={i === 2 ? 'dark' : 'light'}
+            />
+          </div>
+        ))}
+      </div>
+
+      <div class="what-we-do__more" data-reveal>
+        <a href="/services" class="btn btn-outline">
+          Explore All Services <Icon name="arrow" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY KAMPAS DIGITAL -->
+  <section class="why section-pad">
+    <div class="container">
+      <div class="section-head section-head--light" data-reveal>
+        <span class="eyebrow">Why Kampas Digital</span>
+        <h2>How we approach a project</h2>
+      </div>
+
+      <div class="why__list">
+        {whyPoints.map((point, i) => (
+          <div class="why__row" data-reveal style={`transition-delay:${i * 70}ms`}>
+            <span class="why__index">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{point.title}</h3>
+              <p>{point.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES OVERVIEW -->
+  <section class="courses-overview section-pad">
+    <div class="container">
+      <div class="section-head-split" data-reveal>
+        <div>
+          <span class="eyebrow">Learn With Us</span>
+          <h2>Practical training, taught by practitioners</h2>
+          <p class="lede">
+            Alongside client work, we run practical courses in digital
+            marketing, SEO, social media, photography and design.
+          </p>
+        </div>
+        <a href="/courses" class="btn btn-outline">
+          View All Courses <Icon name="arrow" />
+        </a>
+      </div>
+
+      <ul class="courses-overview__list">
+        {courses.map((c, i) => (
+          <li data-reveal style={`transition-delay:${i * 50}ms`}>
+            <span class="courses-overview__num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="courses-overview__title">{c.title}</span>
+            <span class="courses-overview__desc">{c.desc}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Portfolio />
+
+  <TeamSection />
+
+  <CTA />
+</MainLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(3rem, 8vw, 5.5rem) clamp(3rem, 6vw, 4.5rem);
+    background:
+      radial-gradient(120% 140% at 50% 0%, rgba(210, 31, 43, 0.16) 0%, rgba(210, 31, 43, 0.06) 38%, transparent 62%),
+      linear-gradient(90deg, rgba(58, 123, 213, 0.16) 0%, transparent 30%, transparent 70%, rgba(58, 123, 213, 0.16) 100%),
+      linear-gradient(180deg, var(--surface) 0%, var(--background) 65%);
+    overflow: hidden;
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .hero__inner {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .hero__tag {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+  }
+
+  .hero__visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero__circuit {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .hero__panel {
+    position: relative;
+    z-index: 1;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: clamp(1.8rem, 3vw, 2.6rem);
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .hero__logo {
+    width: 100%;
+    height: auto;
+    margin-bottom: 1.6rem;
+  }
+
+  .hero__panel-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.2rem;
+  }
+
+  .hero__panel-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+
+  .hero__panel-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* About */
+  .about__caps {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.8rem, 3vw, 2.4rem);
+  }
+
+  .about__caps-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+  }
+
+  .about__caps-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem 1.2rem;
+  }
+
+  .about__caps-grid li {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.98rem;
+    color: var(--text);
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* What we do */
+  .section-head {
+    max-width: 640px;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .section-head .lede {
+    margin-bottom: 0;
+  }
+
+  .what-we-do__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 700px) {
+    .what-we-do__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .what-we-do__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .what-we-do__more {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    text-align: center;
+  }
+
+  /* Why */
+  .why {
+    background: var(--primary);
+  }
+
+  .section-head--light .eyebrow {
+    color: var(--accent-light);
+  }
+
+  .section-head--light .eyebrow::before {
+    background: var(--accent-light);
+  }
+
+  .section-head--light h2 {
+    color: var(--white);
+  }
+
+  .why__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .why__row {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 1.5rem;
+    padding-block: 1.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .why__row:last-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .why__index {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--accent-light);
+  }
+
+  .why__row h3 {
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+
+  .why__row p {
+    color: var(--text-muted-on-dark);
+    margin: 0;
+    max-width: 60ch;
+  }
+
+  /* Courses overview */
+  .section-head-split {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .section-head-split .lede {
+    margin-bottom: 0;
+    max-width: 52ch;
+  }
+
+  .courses-overview__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .courses-overview__list li {
+    display: grid;
+    grid-template-columns: 50px minmax(160px, 220px) 1fr;
+    align-items: center;
+    gap: 1.2rem;
+    padding-block: 1.3rem;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.25s var(--ease);
+  }
+
+  .courses-overview__list li:hover {
+    background: var(--surface);
+  }
+
+  .courses-overview__num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--accent);
+    font-size: 0.95rem;
+  }
+
+  .courses-overview__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .courses-overview__desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 700px) {
+    .courses-overview__list li {
+      grid-template-columns: 34px 1fr;
+    }
+    .courses-overview__desc {
+      grid-column: 2;
+    }
+  }
+</style>

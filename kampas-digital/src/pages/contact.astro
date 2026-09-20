@@ -1,0 +1,373 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Portfolio from '../components/Portfolio.astro';
+import Icon from '../components/Icon.astro';
+import { site, waLink } from '../data/site.js';
+
+const serviceOptions = [
+  'Web Development',
+  'App Development',
+  'Cyber Security & IT',
+  'Digital Marketing',
+  'Creative & Design',
+  'Photography & Production',
+  'Press & Printing',
+  'Courses & Training',
+  'Something else',
+];
+---
+
+<MainLayout
+  title="Contact KAMPAS DIGITAL | Putalisadak, Kathmandu"
+  description="Get in touch with KAMPAS DIGITAL in Putalisadak, Kathmandu, Nepal. Call, WhatsApp or send us your project details."
+  path="/contact"
+>
+  <!-- CONTACT HERO -->
+  <section class="contact-hero section-pad-sm">
+    <div class="container">
+      <span class="eyebrow">Get In Touch</span>
+      <h1>Let's Work Together</h1>
+      <p class="lede">
+        Tell us about your project and we'll get back to you. For the
+        fastest response, reach us directly on WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACT INFO + FORM -->
+  <section class="contact-main section-pad">
+    <div class="container contact-main__grid">
+      <div class="contact-info" data-reveal>
+        <h2>Kampas Digital</h2>
+
+        <ul class="contact-info__list">
+          <li>
+            <Icon name="pin" class="contact-info__icon" />
+            <div>
+              <span class="contact-info__label">Office</span>
+              <span>{site.address}</span>
+            </div>
+          </li>
+          <li>
+            <Icon name="phone" class="contact-info__icon" />
+            <div>
+              <span class="contact-info__label">Phone</span>
+              <a href={site.phoneHref}>{site.phone}</a>
+            </div>
+          </li>
+          <li>
+            <Icon name="wa" class="contact-info__icon" />
+            <div>
+              <span class="contact-info__label">WhatsApp</span>
+              <a
+                href={waLink('Hello KAMPAS DIGITAL, I would like to get in touch.')}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Chat with us
+              </a>
+            </div>
+          </li>
+        </ul>
+
+        <a
+          href={waLink('Hello KAMPAS DIGITAL, I would like to get in touch.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary contact-info__wa-btn"
+        >
+          WhatsApp Us
+        </a>
+      </div>
+
+      <div class="contact-form-wrap" data-reveal>
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="contact-form__row">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" required autocomplete="name" />
+          </div>
+
+          <div class="contact-form__row-group">
+            <div class="contact-form__row">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required autocomplete="email" />
+            </div>
+            <div class="contact-form__row">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="contact-form__row">
+            <label for="service">Service Required</label>
+            <select id="service" name="service">
+              {serviceOptions.map((s) => <option value={s}>{s}</option>)}
+            </select>
+          </div>
+
+          <div class="contact-form__row">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+
+          <div class="contact-form__actions">
+            <button type="submit" class="btn btn-primary" id="contactSubmit">
+              Send Message
+            </button>
+            <a
+              id="contactWaLink"
+              href={waLink('Hello KAMPAS DIGITAL, I would like to discuss my requirements.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              Send via WhatsApp Instead
+            </a>
+          </div>
+
+          <p class="contact-form__status" id="contactStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <Portfolio />
+
+  <script src="/config.js" is:inline></script>
+  <script>
+    function initContactForm() {
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('contactStatus');
+      const waLinkEl = document.getElementById('contactWaLink');
+      if (!form || !status) return;
+
+      const WA_NUMBER = '9779748417925';
+
+      function buildWaMessage(data) {
+        const lines = [
+          'Hello KAMPAS DIGITAL, I would like to discuss my requirements.',
+          `Name: ${data.fullName || '-'}`,
+          `Email: ${data.email || '-'}`,
+          `Phone: ${data.phone || '-'}`,
+          `Service: ${data.service || '-'}`,
+          `Message: ${data.message || '-'}`,
+        ];
+        return lines.join('\n');
+      }
+
+      function currentFormData() {
+        const fd = new FormData(form);
+        return {
+          fullName: fd.get('fullName')?.toString().trim() || '',
+          email: fd.get('email')?.toString().trim() || '',
+          phone: fd.get('phone')?.toString().trim() || '',
+          service: fd.get('service')?.toString().trim() || '',
+          message: fd.get('message')?.toString().trim() || '',
+        };
+      }
+
+      // Keep the "Send via WhatsApp Instead" link updated with live form data
+      function refreshWaLink() {
+        if (!waLinkEl) return;
+        const data = currentFormData();
+        const msg = buildWaMessage(data);
+        waLinkEl.setAttribute('href', `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`);
+      }
+
+      form.addEventListener('input', refreshWaLink);
+      refreshWaLink();
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        status.textContent = '';
+        status.className = 'contact-form__status';
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        const data = currentFormData();
+        const config = window.KAMPAS_CONFIG || {};
+        const submitBtn = document.getElementById('contactSubmit');
+
+        if (config.supabaseUrl && config.supabaseAnonKey) {
+          try {
+            if (submitBtn) submitBtn.setAttribute('disabled', 'true');
+            const res = await fetch(`${config.supabaseUrl}/rest/v1/contact_submissions`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                apikey: config.supabaseAnonKey,
+                Authorization: `Bearer ${config.supabaseAnonKey}`,
+                Prefer: 'return=minimal',
+              },
+              body: JSON.stringify({
+                full_name: data.fullName,
+                email: data.email,
+                phone: data.phone,
+                service: data.service,
+                message: data.message,
+              }),
+            });
+
+            if (!res.ok) throw new Error('Request failed');
+
+            status.textContent = "Thanks — your message has been sent. We'll get back to you shortly.";
+            status.classList.add('is-success');
+            form.reset();
+            refreshWaLink();
+          } catch (err) {
+            status.textContent = "We couldn't send that automatically. Please use the WhatsApp button below instead.";
+            status.classList.add('is-error');
+          } finally {
+            if (submitBtn) submitBtn.removeAttribute('disabled');
+          }
+        } else {
+          status.textContent = 'Online submission is not connected yet — please use the WhatsApp button below to reach us directly.';
+          status.classList.add('is-error');
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initContactForm);
+    } else {
+      initContactForm();
+    }
+  </script>
+</MainLayout>
+
+<style>
+  .contact-hero {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-hero .lede {
+    margin-bottom: 0;
+  }
+
+  .contact-main__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  @media (min-width: 900px) {
+    .contact-main__grid {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+  }
+
+  .contact-info__list {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .contact-info__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .contact-info__list li > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .contact-info__icon {
+    width: 22px;
+    height: 22px;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .contact-info__label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .contact-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.6rem, 3vw, 2.6rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .contact-form__row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .contact-form__row-group {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+
+  @media (min-width: 520px) {
+    .contact-form__row-group {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .contact-form label {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    padding: 0.8rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    color: var(--text);
+    min-height: 48px;
+  }
+
+  .contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .contact-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .contact-form__status {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .contact-form__status.is-success {
+    color: #1a7a45;
+  }
+
+  .contact-form__status.is-error {
+    color: var(--accent-dark);
+  }
+</style>

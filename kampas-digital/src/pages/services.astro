@@ -1,0 +1,140 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import ServiceCategoryDetail from '../components/ServiceCategoryDetail.astro';
+import Portfolio from '../components/Portfolio.astro';
+import CTA from '../components/CTA.astro';
+import Icon from '../components/Icon.astro';
+import { serviceCategories } from '../data/services.js';
+import { waLink } from '../data/site.js';
+---
+
+<MainLayout
+  title="IT & Digital Services | KAMPAS DIGITAL"
+  description="Web and software development, mobile applications, cyber security, digital marketing, creative design, photography, video production and printing from KAMPAS DIGITAL, Kathmandu."
+  path="/services"
+>
+  <!-- SERVICES HERO -->
+  <section class="svc-hero section-pad-sm">
+    <div class="container">
+      <span class="eyebrow">Our Services</span>
+      <h1>Our Services</h1>
+      <p class="lede">
+        From digital growth and software development to creative production,
+        we build practical solutions around your requirements.
+      </p>
+      <nav class="svc-hero__jump" aria-label="Jump to service category">
+        {serviceCategories.map((cat) => (
+          <a href={`#${cat.id}`}>{cat.title}</a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  {serviceCategories.map((cat, i) => (
+    <ServiceCategoryDetail
+      id={cat.id}
+      number={cat.number}
+      title={cat.title}
+      shortDesc={cat.shortDesc}
+      icon={cat.icon}
+      items={cat.items}
+      note={cat.note}
+      reverse={i % 2 === 1}
+    />
+  ))}
+
+  <!-- CUSTOM TECHNOLOGY SOLUTIONS -->
+  <section class="custom-solutions section-pad">
+    <div class="container custom-solutions__inner" data-reveal>
+      <Icon name="check" class="custom-solutions__icon" />
+      <h2>Have a Different Idea?</h2>
+      <p class="lede">
+        Not every project fits into a predefined service. If you have a
+        website, application, software platform or technology requirement
+        that isn't listed here, talk to us about a customised solution.
+      </p>
+      <a
+        href={waLink('Hello KAMPAS DIGITAL, I have a project that does not fit a standard service. I would like to discuss a custom requirement.')}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary"
+      >
+        Discuss Your Requirement
+      </a>
+    </div>
+  </section>
+
+  <Portfolio />
+
+  <CTA
+    heading="Not sure where to start?"
+    text="Tell us about your project on WhatsApp and we'll point you to the right service."
+    secondaryLabel="View Courses"
+    secondaryHref="/courses"
+  />
+</MainLayout>
+
+<style>
+  .svc-hero {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .svc-hero h1 {
+    max-width: 20ch;
+  }
+
+  .svc-hero .lede {
+    margin-bottom: 2rem;
+  }
+
+  .svc-hero__jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .svc-hero__jump a {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--primary);
+    border: 1px solid var(--border);
+    background: var(--white);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
+  }
+
+  .svc-hero__jump a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .custom-solutions {
+    background: var(--primary);
+    text-align: center;
+  }
+
+  .custom-solutions__inner {
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  .custom-solutions__icon {
+    width: 40px;
+    height: 40px;
+    color: var(--accent-light);
+    margin-bottom: 1.2rem;
+  }
+
+  .custom-solutions h2 {
+    color: var(--white);
+  }
+
+  .custom-solutions .lede {
+    color: var(--text-muted-on-dark);
+    margin-inline: auto;
+    margin-bottom: 2rem;
+  }
+</style>

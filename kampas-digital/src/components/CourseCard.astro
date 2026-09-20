@@ -1,0 +1,121 @@
+---
+import Icon from './Icon.astro';
+import { waLink } from '../data/site.js';
+
+export interface Props {
+  title: string;
+  desc: string;
+  learn: string[];
+  index: number;
+}
+
+const { title, desc, learn, index } = Astro.props;
+const num = String(index + 1).padStart(2, '0');
+const message = `Hello KAMPAS DIGITAL, I am interested in the ${title} course. I would like to know more.`;
+---
+
+<article class="course-card">
+  <div class="course-card__head">
+    <span class="course-card__num">{num}</span>
+    <h3 class="course-card__title">{title}</h3>
+  </div>
+  <p class="course-card__desc">{desc}</p>
+  <p class="course-card__label">What you'll learn</p>
+  <ul class="course-card__list">
+    {learn.map((item) => (
+      <li>
+        <Icon name="check" class="course-card__check" />
+        <span>{item}</span>
+      </li>
+    ))}
+  </ul>
+  <a
+    href={waLink(message)}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn btn-outline btn-sm course-card__cta"
+  >
+    Enquire on WhatsApp
+  </a>
+</article>
+
+<style>
+  .course-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(1.6rem, 2.5vw, 2.2rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition: box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+
+  .course-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+  }
+
+  .course-card__head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .course-card__num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--accent);
+    font-size: 0.95rem;
+  }
+
+  .course-card__title {
+    font-size: 1.25rem;
+    margin: 0;
+  }
+
+  .course-card__desc {
+    margin-bottom: 1.2rem;
+  }
+
+  .course-card__label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+  }
+
+  .course-card__list {
+    list-style: none;
+    margin: 0 0 1.6rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    flex-grow: 1;
+  }
+
+  .course-card__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  .course-card__check {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--accent);
+  }
+
+  .course-card__cta {
+    align-self: flex-start;
+  }
+</style>

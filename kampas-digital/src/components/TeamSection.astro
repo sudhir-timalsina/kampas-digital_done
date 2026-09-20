@@ -1,0 +1,92 @@
+---
+import TeamCard from './TeamCard.astro';
+import { founder, branchManagers, techTeam } from '../data/team.js';
+---
+
+<section class="team section-pad" id="team">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Our Team</span>
+      <h2>The people behind Kampas Digital</h2>
+      <p class="lede">Photos and names below are placeholders — see the README for how to add real ones.</p>
+    </div>
+
+    <div class="team__founder" data-reveal>
+      <TeamCard name={founder.name} role={founder.role} photo={founder.photo} size="lg" />
+    </div>
+
+    <div class="team__group" data-reveal>
+      <p class="team__group-label">Branch Managers</p>
+      <div class="team__grid team__grid--2">
+        {branchManagers.map((member) => (
+          <TeamCard name={member.name} role={member.role} photo={member.photo} />
+        ))}
+      </div>
+    </div>
+
+    <div class="team__group" data-reveal>
+      <p class="team__group-label">Technical Team</p>
+      <div class="team__grid team__grid--4">
+        {techTeam.map((member) => (
+          <TeamCard name={member.name} role={member.role} photo={member.photo} />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .team__founder {
+    display: flex;
+    justify-content: center;
+    padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .team__group {
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .team__group:last-child {
+    margin-bottom: 0;
+  }
+
+  .team__group-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 1.6rem;
+  }
+
+  .team__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem 1.5rem;
+    max-width: 900px;
+    margin-inline: auto;
+  }
+
+  .team__grid--2 {
+    max-width: 520px;
+  }
+
+  @media (min-width: 560px) {
+    .team__grid--2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .team__grid--4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .team__grid--4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

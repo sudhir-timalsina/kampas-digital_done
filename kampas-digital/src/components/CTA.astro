@@ -1,0 +1,100 @@
+---
+import { waLink } from '../data/site.js';
+
+export interface Props {
+  heading?: string;
+  text?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  waMessage?: string;
+}
+
+const {
+  heading = 'Have a project in mind?',
+  text = "Tell us what you're working on. We'll discuss your requirements and explore the right solution.",
+  primaryLabel = 'WhatsApp Us',
+  secondaryLabel = 'View Services',
+  secondaryHref = '/services',
+  waMessage = 'Hello KAMPAS DIGITAL, I have a project I would like to discuss.',
+} = Astro.props;
+
+const primaryHref = waLink(waMessage);
+---
+
+<section class="cta section-pad-sm">
+  <div class="container cta__inner" data-reveal>
+    <div class="cta__lines" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <h2 class="cta__heading">{heading}</h2>
+    <p class="cta__text">{text}</p>
+    <div class="cta__actions">
+      <a href={primaryHref} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        {primaryLabel}
+      </a>
+      <a href={secondaryHref} class="btn btn-outline-light">
+        {secondaryLabel}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    background: var(--primary);
+    background-image:
+      radial-gradient(70% 140% at 50% 0%, rgba(210, 31, 43, 0.22) 0%, transparent 60%),
+      linear-gradient(90deg, rgba(58, 123, 213, 0.22) 0%, transparent 30%, transparent 70%, rgba(58, 123, 213, 0.22) 100%);
+    overflow: hidden;
+  }
+
+  .cta__inner {
+    text-align: center;
+    max-width: 700px;
+    margin-inline: auto;
+    position: relative;
+  }
+
+  .cta__lines {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta__lines span {
+    width: 34px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .cta__lines span:nth-child(2) {
+    background: var(--sky);
+    opacity: 0.7;
+  }
+
+  .cta__lines span:nth-child(3) {
+    background: rgba(255, 255, 255, 0.35);
+  }
+
+  .cta__heading {
+    color: var(--white);
+    margin-bottom: 0.9rem;
+  }
+
+  .cta__text {
+    color: var(--text-muted-on-dark);
+    margin-inline: auto;
+    margin-bottom: 2rem;
+  }
+
+  .cta__actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+</style>

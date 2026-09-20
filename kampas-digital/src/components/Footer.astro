@@ -1,0 +1,166 @@
+---
+import { site, navLinks, waLink } from '../data/site.js';
+
+const currentYear = new Date().getFullYear();
+
+const footerServices = [
+  { label: 'Web Development', href: '/services#web' },
+  { label: 'App Development', href: '/services#apps' },
+  { label: 'Cyber Security', href: '/services#security' },
+  { label: 'SEO', href: '/services#marketing' },
+  { label: 'Graphics Design', href: '/services#creative' },
+  { label: 'Photography & Video', href: '/services#production' },
+  { label: 'Printing', href: '/services#printing' },
+];
+---
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img
+        src="/images/logo/kampas-logo.jpeg"
+        alt="KAMPAS DIGITAL logo"
+        class="footer__logo"
+        width="180"
+        height="60"
+      />
+      <p class="footer__tagline">
+        IT, digital, creative and production solutions from Kathmandu, Nepal.
+      </p>
+      <a
+        href={waLink('Hello KAMPAS DIGITAL, I would like to get in touch.')}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline-light btn-sm footer__wa"
+      >
+        WhatsApp Us
+      </a>
+    </div>
+
+    <div class="footer__col">
+      <h3 class="footer__heading">Navigation</h3>
+      <ul class="footer__list">
+        {navLinks.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h3 class="footer__heading">Services</h3>
+      <ul class="footer__list">
+        {footerServices.map((s) => (
+          <li><a href={s.href}>{s.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h3 class="footer__heading">Contact</h3>
+      <ul class="footer__list footer__list--contact">
+        <li>{site.address}</li>
+        <li><a href={site.phoneHref}>{site.phone}</a></li>
+        <li>
+          <a href={waLink('Hello KAMPAS DIGITAL, I would like to get in touch.')} target="_blank" rel="noopener noreferrer">
+            Chat on WhatsApp
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <p>&copy; {currentYear} KAMPAS DIGITAL. All rights reserved.</p>
+    <p class="footer__location">Putalisadak, Kathmandu, Nepal</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--primary);
+    color: var(--text-muted-on-dark);
+    padding-block: clamp(3rem, 6vw, 5rem) 2rem;
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+    padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .footer__logo {
+    height: 40px;
+    width: auto;
+    background: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin-bottom: 1.2rem;
+  }
+
+  .footer__tagline {
+    color: var(--text-muted-on-dark);
+    max-width: 32ch;
+    margin-bottom: 1.4rem;
+  }
+
+  .footer__heading {
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-on-dark);
+    margin-bottom: 1.1rem;
+  }
+
+  .footer__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .footer__list a {
+    color: var(--text-muted-on-dark);
+    transition: color 0.2s var(--ease);
+  }
+
+  .footer__list a:hover {
+    color: var(--white);
+  }
+
+  .footer__list--contact li {
+    line-height: 1.5;
+  }
+
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 1.5rem;
+    font-size: 0.85rem;
+  }
+
+  .footer__bottom p {
+    margin: 0;
+    color: var(--text-muted-on-dark);
+  }
+
+  @media (max-width: 900px) {
+    .footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .footer__grid {
+      grid-template-columns: 1fr;
+    }
+    .footer__bottom {
+      flex-direction: column;
+    }
+  }
+</style>

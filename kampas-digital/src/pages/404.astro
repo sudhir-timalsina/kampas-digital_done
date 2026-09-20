@@ -1,0 +1,28 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout
+  title="Page Not Found | KAMPAS DIGITAL"
+  description="The page you're looking for could not be found."
+  path="/404"
+>
+  <section class="not-found section-pad">
+    <div class="container">
+      <span class="eyebrow">404</span>
+      <h1>Page not found</h1>
+      <p class="lede">
+        The page you're looking for doesn't exist or may have moved.
+      </p>
+      <a href="/" class="btn btn-primary">Back to Home</a>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .not-found {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+  }
+</style>

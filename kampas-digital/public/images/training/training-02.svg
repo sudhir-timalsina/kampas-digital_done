@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-label="SEO Workshop Hands-on session — placeholder training photo">
+<defs>
+<linearGradient id="tg2" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#191257"/>
+<stop offset="1" stop-color="#0f0b38"/>
+</linearGradient>
+</defs>
+<rect width="1000" height="700" fill="url(#tg2)"/>
+<polygon points="0,0 1000,0 1000,700 0,560" fill="#3a7bd5" opacity="0.16"/>
+<g opacity="0.5" stroke="#ffffff" stroke-width="1.5">
+<line x1="60" y1="620" x2="220" y2="620"/>
+<circle cx="240" cy="620" r="6" fill="#ffffff" stroke="none"/>
+<line x1="260" y1="620" x2="260" y2="560"/>
+<circle cx="260" cy="540" r="6" fill="#ffffff" stroke="none"/>
+</g>
+<text x="60" y="120" font-family="Arial, sans-serif" font-size="30" fill="#ffffff" opacity="0.55" letter-spacing="4">KAMPAS DIGITAL</text>
+<text x="60" y="360" font-family="Arial, sans-serif" font-size="54" font-weight="700" fill="#ffffff">SEO Workshop</text>
+<text x="60" y="410" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" opacity="0.75">Hands-on session</text>
+<text x="60" y="655" font-family="Arial, sans-serif" font-size="18" fill="#ffffff" opacity="0.45">Sample placeholder — replace in /public/images/training</text>
+</svg>

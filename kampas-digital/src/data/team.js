@@ -6,7 +6,7 @@
 export const founder = {
   name: 'Add Founder Name',
   role: 'Chief Executive Officer & Founder',
-  photo: null,
+  photo: 'public/images/team/founder.jpg',
 };
 
 export const branchManagers = [
